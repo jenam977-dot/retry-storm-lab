@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retry-storm-lab"
+version = "0.1.0"
+description = "Simulate a retry storm through your whole call chain before production does: amplification math, metastable failure detection, and what-if fixes (one retry layer, full jitter, retry budget, circuit breaker). Deterministic, offline, zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Manas Jena" }]
+keywords = ["retry", "resilience", "circuit-breaker", "backoff", "jitter", "sre", "simulation", "ci", "cli"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Monitoring",
+]
+
+[project.scripts]
+retry-storm = "retry_storm_lab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jenam977-dot/retry-storm-lab"
+
+[tool.setuptools.packages.find]
+where = ["src"]

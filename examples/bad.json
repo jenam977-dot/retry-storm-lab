@@ -1,0 +1,53 @@
+{
+  "name": "checkout chain, every layer retries",
+  "seed": 42,
+  "traffic": {
+    "requests_per_second": 100,
+    "duration_seconds": 35,
+    "fault_start_seconds": 10,
+    "fault_duration_seconds": 5,
+    "fault_capacity_factor": 0.05,
+    "fault_error_rate": 0.5
+  },
+  "dependency": {
+    "name": "ledger-db",
+    "capacity_rps": 150,
+    "base_latency_ms": 50,
+    "queue_limit": null
+  },
+  "layers": [
+    {
+      "name": "mobile-app",
+      "attempts": 3,
+      "backoff": "fixed",
+      "base_delay_ms": 100,
+      "jitter": "none",
+      "timeout_ms": 1000
+    },
+    {
+      "name": "api-gateway",
+      "attempts": 3,
+      "backoff": "exponential",
+      "base_delay_ms": 100,
+      "jitter": "none",
+      "timeout_ms": 800
+    },
+    {
+      "name": "checkout-service",
+      "attempts": 3,
+      "backoff": "exponential",
+      "base_delay_ms": 100,
+      "jitter": "none",
+      "timeout_ms": 800,
+      "idempotent": false
+    },
+    {
+      "name": "ledger-client",
+      "attempts": 3,
+      "backoff": "exponential",
+      "base_delay_ms": 100,
+      "jitter": "none",
+      "timeout_ms": 500
+    }
+  ]
+}
