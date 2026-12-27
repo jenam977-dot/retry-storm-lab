@@ -18,6 +18,7 @@ dependency client — with every layer's real retry policy, and answers:
 
 ```bash
 pip install retry-storm-lab
+# PyPI release prepared; until it lands: pip install git+https://github.com/jenam977-dot/retry-storm-lab.git
 retry-storm simulate examples/bad.json
 ```
 
@@ -148,3 +149,17 @@ simulations of someone else's numbers. This runs *your* chain, offline, in
 CI, before the fault does it for you.
 
 MIT licensed. Zero dependencies. Python ≥ 3.10.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include a minimal reproduction
+(input file or scenario) for bugs, and a failing test for behaviour changes.
+
+```bash
+pip install -e . pytest
+python -m pytest -q
+```
+
+Keep changes small and deterministic: no network calls in tests, no new
+runtime dependencies without discussion, and never print secret values in
+reports or test output.
